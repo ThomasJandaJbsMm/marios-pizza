@@ -187,23 +187,79 @@ dd {
     margin: 0;
 }
 
+
+nav {
+    position:sticky;
+    top:0;
+    z-index: 1;
+}
+
+
 figure
 {
     position: relative;
 }
+
 .badge
 {
     background-color:#2e7d32;
     color:white;
     border-radius: 5px;
     animation: pulsieren 1.5s ease-in-out infinite;
-    display: block;
-    position: absolute;
-    left: -5px;
-    top: -5px;
     padding: 5px;
     font-weight: bold;
+    position: absolute;
+    top:-5px;
+    right: -5px;
 }
+
+
+/* JavaScript-Übung 04: Handy-Menü und Karte */
+#menu-button {
+    display: none;                 /* am Desktop unsichtbar */
+    width: 100%;
+    padding: 12px;
+    background-color: #c62828;
+    color: #ffffff;
+    border: none;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#karte-laden {
+    padding: 10px 16px;
+    background-color: #2e7d32;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+#karte-laden:hover {
+    background-color: #c62828;
+}
+
+/* Handy-Ansicht: gilt nur bis 600 px Breite */
+@media (max-width: 600px) {
+    #menu-button {
+        display: block;
+    }
+
+    nav ul {
+        display: none;             /* zugeklappt … */
+    }
+
+    nav ul.offen {
+        display: flex;             /* … bis JavaScript die Klasse setzt */
+    }
+}
+
+
+
+
+
 
 /* Handy-Ansicht: gilt nur bis 600 px Breite */
 @media (max-width: 600px) {
@@ -279,3 +335,11 @@ figure
         transition: none !important;
     }
 }
+
+
+
+#status.offen { color: #2e7d32; } 
+#status.geschlossen { color: #c62828; }
+
+
+
